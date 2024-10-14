@@ -86,7 +86,8 @@ The PostgreSQL database houses persistent data about user accounts, including us
 Interface: The back-end would connect to the PostgreSQL database through the SQLAlchemy ORM library. The database is accessed over secure connections, with the credentials held in environment variables managed by the back-end service.
 
 ## Infrastructure Architecture Design
-<img width="1160" alt="Screen Shot 2024-10-14 at 8 02 09 PM" src="https://github.com/user-attachments/assets/43362494-9d50-4032-9321-f6c5d6b4dc00">
+
+<img width="816" alt="Screen Shot 2024-10-14 at 11 36 00 PM" src="https://github.com/user-attachments/assets/deac65d1-58c1-4992-9724-16591a7e81c4">
 
 
 ## Environments Design
@@ -265,61 +266,94 @@ The system shall leverage Azure Log Analytics, which centralizes the logging acr
 5. Scheduled Maintenance Windows: 
 The system should, therefore, define regular maintenance windows when patching, updates, and scaling of resources are performed. Such windows will be scheduled during the off-peak hours to make the use of impact on users as minimal as possible, and the overall support effort.
 
+# Software Modeling
 
-## Software Quality Assurance (SQA) Requirements: Test Plan
+## Dataflow Diagram
+
+<img width="499" alt="Screen Shot 2024-10-14 at 11 33 02 PM" src="https://github.com/user-attachments/assets/3368e8c2-6354-4a8f-9149-6fefc9ff6bd2">
+
+## ER Diagram
+<img width="308" alt="Screen Shot 2024-10-14 at 11 16 12 PM" src="https://github.com/user-attachments/assets/2cf4cab3-eba3-4ce6-89a7-726558626891">
+
+## Use Case and Sequential Model
+<img width="559" alt="Screen Shot 2024-10-14 at 11 48 58 PM" src="https://github.com/user-attachments/assets/c63e0ec5-6861-4e96-ba96-cf4059233e1e">
+
+
+
+
+# Software Quality Assurance (SQA) Requirements: Test Plan
 
 Testing of the IE Bank Account Management System is done using an approach that allows for full coverage of functionalities, reliability, and performance. This approach will be able to identify and resolve problems quickly at different development phases by adopting several testing layers, which include unit-level testing, integration testing that tests the end-to-end functionality, and system integration testing that ensures the integrity of the system when its components interact with each other.
 
 **Major testing activities:**
 
-> Unit Testing: Pytest should be employed to test isolated components. Take, for instance, the Account model; it needs to be tested in isolation to ensure that it works as expected.
-> Functional Testing: This involves the automation of tests to verify if API endpoints return expected results. It ensures that basic create, read, update, and delete operations on accounts are working fine.
-> Integration Testing: This will actually test how the system components, particularly how APIs talk to the database, work together.
-> User Acceptance Testing: Real users will execute their tasks in a production-like environment to ensure the system behaves as expected and is friendly for its end users.
+> **Unit Testing:** Pytest should be employed to test isolated components. Take, for instance, the Account model; it needs to be tested in isolation to ensure that it works as expected.
+
+> **Functional Testing:** This involves the automation of tests to verify if API endpoints return expected results. It ensures that basic create, read, update, and delete operations on accounts are working fine.
+
+> **Integration Testing:** This will actually test how the system components, particularly how APIs talk to the database, work together.
+
+> **User Acceptance Testing:** Real users will execute their tasks in a production-like environment to ensure the system behaves as expected and is friendly for its end users.
 
 **Complementary testing activities:**
 
 > Development and maintenance of automated test suites
+
 > Continuous integration testing, always triggered at every code push via GitHub Actions
+
 > Occasional manual testing to complement automated tests
+
 > Periodic Security and Performance testing
-Testing Tools:
-> pytest: for unit and functional testing
-> GitHub Actions: This is for continuous integration in running tests for each commit
-> Bruno: API testing and documentation
+
+**Testing Tools:**
+> **pytest:** for unit and functional testing
+
+> **GitHub Actions:** This is for continuous integration in running tests for each commit
+
+> **Bruno:** API testing and documentation
 
 **Tests to be Conducted**
 
 The tests the IE Bank Account Management System will run are under the following categories so that all critical system features are put under thorough evaluation:
 
-> * Unit Tests:
-> test_create_account: The test confirms proper instantiation of the Account model-that fields like name, currency, and country are well set up, an account number is generated, and sets the balance to zero with its default status as "Active."
-> * Functional Tests:
-> * Basic Endpoint Tests:
-> - Root ('/'): This checks for the right response at the root-the correct status code, say 200.
-> -'/skull': This tests if the endpoint returns the expected content and status code
+**Unit Tests:**
 
-**Account Management Tests:**
-> GET /accounts: Checks that all accounts were returned with a status of 200.
-> POST /accounts: Verifies that creating a new account with valid data returns a status of 200 with correct account details.
-> GET /accounts/: Verifies getting an account by its ID gets the correct data and status 200
-> PUT /accounts/: Tests that updating account details works fine and changes remain in the system.
-> DELETE /accounts/: Tests that accounts can be deleted and are no longer accessible by API calls.
+> * **test_create_account:** The test confirms proper instantiation of the Account model-that fields like name, currency, and country are well set up, an account number is generated, and sets the balance to zero with its default status as "Active."
 
-**Error Handling Tests**
-> 404 errors: Test the return of a 404 error status for non-existing paths.
-> 500 errors: Tests returning a 500 error status for operations on a non-existing account or missing fields, like attempting to create an account with incomplete data.
+**Functional Tests:**
+> * **Basic Endpoint Tests:**
+> > - Root ('/'): This checks for the right response at the root-the correct status code, say 200.
+> > -'/skull': This tests if the endpoint returns the expected content and status code
+
+> * **Account Management Tests**
+> > - GET /accounts: Checks that all accounts were returned with a status of 200.
+
+> > - POST /accounts: Verifies that creating a new account with valid data returns a status of 200 with correct account details.
+
+> > - GET /accounts/: Verifies getting an account by its ID gets the correct data and status 200
+
+> > - PUT /accounts/: Tests that updating account details works fine and changes remain in the system.
+
+> > - DELETE /accounts/: Tests that accounts can be deleted and are no longer accessible by API calls.
+
+> * **Error Handling Tests**
+> > - 404 errors: Test the return of a 404 error status for non-existing paths.
+
+> > - 500 errors: Tests returning a 500 error status for operations on a non-existing account or missing fields, like attempting to create an account with incomplete data.
 
 **Integration tests**
 
-> API and Database Interaction: Test the interaction of API and PostgreSQL database to ensure there is no hitch in pulling data and updates, hence ascertaining that the system is very ready for real life use scenarios with no integration challenge being experienced.
+> - API and Database Interaction: Test the interaction of API and PostgreSQL database to ensure there is no hitch in pulling data and updates, hence ascertaining that the system is very ready for real life use scenarios with no integration challenge being experienced.
  
 **User Acceptance Testing (UAT):**
+
 > The system will be used in real-life interactions by users to test its usability and functionality. Users will be asked to perform tasks like creating new accounts, retrieving account information, and updating information to ensure that the system behaves as expected in a near-production environment. 
+
 > Any issue, discrepancy, or deviation from expectation shall be noted down for resolution before deployment.
 
 **Automated Testing:**
-> Continuous Integration: Automated test suites will be part of running a GitHub Actions CI pipeline. This ensures that the introduction of new code into the system is tested against the existing set of tests before being integrated into the main code base.
+
+> - Continuous Integration: Automated test suites will be part of running a GitHub Actions CI pipeline. This ensures that the introduction of new code into the system is tested against the existing set of tests before being integrated into the main code base.
 
 
 
