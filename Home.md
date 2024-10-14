@@ -1,4 +1,3 @@
-Welcome to the Individual Assignment 1 for Software Development and Devops Wiki
+Welcome to the IE Bank Wiki! This is a place where you can find all the information you need to know about the IE Bank application.
 
-by Laura Cuellar
 
