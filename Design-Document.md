@@ -113,3 +113,34 @@ The deployment of the IE Bank software will be done on multiple environments. Ea
 > * Azure PostgreSQL: It creates a separate UAT PostgreSQL server and configures UAT data similar to actual user data. 
 > * CI/CD Pipeline: After the changes have passed all tests and approvals, they will be automatically deployed to the UAT environment.
 
+## Release Strategy
+
+Release Strategy
+
+**1. Local Development Release**
+* How it works: worked on local environments on different feature branches. Once the feature or fix is developed, code is committed and pushed to the GitHub repository.
+* Components Needed:
+>* GitHub for version control and code management, Visual Studio Code and Node.js/Python for local development and testing. 
+**2. Cloud Development Release Process: **
+Once the code is pushed into the development branch, a GitHub Actions workflow is automatically fired off which does the following: 
+* Builds the Vue.js frontend and the Flask backend. 
+* Execute the unit tests of both frontend and backend. 
+* Deploy the app to the cloud development environment - Azure.
+* The CI/CD pipeline is going to automate this by ensuring that the latest code changes get deployed on Azure.
+Components Involved:
+* GitHub Actions for handling the automation in regards to CI/CD.
+* Azure App Services for hosting the front end and back end.
+* Azure PostgreSQL for development data management.
+**3. UAT Releases**
+Process:
+Once the development environment has been tested and approved by developers, the code is merged into the UAT branch.
+GitHub Actions will trigger the build and deployment processes of the UAT environment.
+This is the environment where we can test the application by emulating real-world usage to verify all functionality that goes into production.
+* Components Required:
+> Azure App Services, not shared with Production for both front and back ends.
+> Azure PostgreSQL for a UAT-specific data store.
+> Manual approval steps in GitHub Actions that ensure code has been verified before it is released to UAT.
+
+
+
+
