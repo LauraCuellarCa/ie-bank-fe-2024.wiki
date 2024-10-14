@@ -122,7 +122,7 @@ Release Strategy
 * Components Needed:
 > * GitHub for version control and code management, Visual Studio Code and Node.js/Python for local development and testing. 
 
-** 2. Cloud Development Release Process: **
+**2. Cloud Development Release Process:**
 Once the code is pushed into the development branch, a GitHub Actions workflow is automatically fired off which does the following: 
 * Builds the Vue.js frontend and the Flask backend. 
 * Execute the unit tests of both frontend and backend. 
@@ -133,7 +133,7 @@ Components Involved:
 * Azure App Services for hosting the front end and back end.
 * Azure PostgreSQL for development data management.
 
-**3. UAT Releases**
+**3. UAT Release**
 Process:
 Once the development environment has been tested and approved by developers, the code is merged into the UAT branch.
 GitHub Actions will trigger the build and deployment processes of the UAT environment.
