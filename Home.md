@@ -1,1 +1,4 @@
-Welcome to the ie-bank-fe-2024 wiki!
+Welcome to the Individual Assignment 1 for Software Development and Devops Wiki
+
+by Laura Cuellar
+
