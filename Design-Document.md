@@ -18,3 +18,25 @@ An application like the IE Bank is developed to meet the increasing demand for s
 * To maintain a scalable architecture capable of supporting increased user traffic as the bank grows.
 * To facilitate seamless user interaction by creating an intuitive and responsive frontend interface.
 * To implement modern security measures to protect sensitive user data and maintain compliance with industry standards.
+
+# Assumptions and Constraints
+
+## Assumptions
+
+* Cloud Infrastructure Availability: Microsoft Azure
+This application is designed to assume the services provided by Microsoft Azure are always up. From hosting the frontend and backend using App Services, to using its Azure Database for PostgreSQL, the continuity at Azure would be needed for the application. Any interruption in Azure services will definitely affect the scalability and deployment of this application.
+
+* Stable Internet Connection:
+It is also presumed that the users will have easy access to a dependable internet service to link them to the web-based banking platform. Since this is a completely web-based platform, a loss of the internet service would amount to a loss of access to the application.
+
+* New Developments in Web Development Technologies:
+The project is built on an assumption that future developments in the web frameworks of Vue.js and Flask will remain backward compatible with this current design. In any case, if there is a major update to the used frameworks, adjustments would have to be made on the codebase.
+
+* Access to Testing and Production Environment:
+It is assumed that various development, UAT, and production environments will be established to allow for smooth testing and deployment without interference across environments.
+
+* Cross-browser Compatibility:
+The frontend assumes that the application will work across modern web browsers like Chrome, Firefox, and Edge. Major changes in browser compatibility may require additional development efforts.
+
+* Availability of Required APIs:
+It is also assumed that all third-party APIs or internal APIs the application interacts with are always up. Changes or downtime to these APIs may break the functionality of the software.
