@@ -11,3 +11,10 @@ An application like the IE Bank is developed to meet the increasing demand for s
 3. Real-time Financial Data: Provide view and perform management of account balance, with real-time backend API updates.
 4. Scalable Cloud Deployment: The application has been deployed in Azure App Services, which can scale up to meet increases in end-user traffic, ensuring high availability.
 5. Continuous Integration and Deployment: Continuous deployment through GitHub Actions keeps it smooth for development and updates without requiring manual intervention. This reduces chances of downtime, hence improving its reliability.
+
+**Objectives**
+* To provide users with a secure, reliable platform for managing their bank accounts online.
+* To ensure real-time access to account balances and transaction history through a robust backend API.
+* To maintain a scalable architecture capable of supporting increased user traffic as the bank grows.
+* To facilitate seamless user interaction by creating an intuitive and responsive frontend interface.
+* To implement modern security measures to protect sensitive user data and maintain compliance with industry standards.
