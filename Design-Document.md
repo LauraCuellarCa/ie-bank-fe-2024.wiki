@@ -120,8 +120,8 @@ Release Strategy
 **1. Local Development Release**
 * How it works: worked on local environments on different feature branches. Once the feature or fix is developed, code is committed and pushed to the GitHub repository.
 * Components Needed:
->* GitHub for version control and code management, Visual Studio Code and Node.js/Python for local development and testing. 
-**2. Cloud Development Release Process: **
+> * GitHub for version control and code management, Visual Studio Code and Node.js/Python for local development and testing. 
+** 2. Cloud Development Release Process: **
 Once the code is pushed into the development branch, a GitHub Actions workflow is automatically fired off which does the following: 
 * Builds the Vue.js frontend and the Flask backend. 
 * Execute the unit tests of both frontend and backend. 
