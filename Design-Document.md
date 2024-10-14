@@ -100,15 +100,15 @@ The deployment of the IE Bank software will be done on multiple environments. Ea
 > * CI/CD: Developers will push code changes to GitHub, thus unit tests and code quality checks will be triggered before merge.
 **2. Cloud Development Environment (Azure)**
 * Purpose:
-> The cloud development environment is where the code will be deployed once tested locally. It's a more complete setup where the integrations of Azure services can be tested by the team, and thus see the performance of the app in a cloud-hosted environment.
+> The cloud development environment is where the code will be deployed once tested locally. It's a more complete setup where the integrations of Azure services can be tested, and thus see the performance of the app in the cloud-hosted environment.
 * Components:
 > * Azure App Services: Hosts both the frontend, Node.js, and the backend, Flask API, in separate instances within the same App Service Plan. 
 > * Azure PostgreSQL: There is a managed PostgreSQL server that hosts development data. 
 > * CI/CD Pipeline: GitHub Actions will automate building, testing, and deploying to this environment whenever changes get merged into the development branch. 
 **3. User Acceptance Testing (UAT) Environment **
 * Purpose:
-> It staging copies the Production environment, serving UAT. This allows the user to interact with the system and test their needs before going live into production.
-> * The Architecture will be composed of:
+> The UAT environment simulates the production environment and is used for final testing. It allows users to interact with the system before deployment to production.
+* The Architecture will be composed of:
 > * Azure App Services: The front end and back end are deployed, with configurations identical to the production setup but isolated from production data.
 > * Azure PostgreSQL: It creates a separate UAT PostgreSQL server and configures UAT data similar to actual user data. 
 > * CI/CD Pipeline: After the changes have passed all tests and approvals, they will be automatically deployed to the UAT environment.
