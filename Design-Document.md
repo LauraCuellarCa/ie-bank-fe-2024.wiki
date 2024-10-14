@@ -85,6 +85,9 @@ This is the application logic using SQLAlchemy for handling transactions and int
 The PostgreSQL database houses persistent data about user accounts, including user account information, balance details, transaction history, and other related financial information. The scheme ensures that the data is durable and accessible for the backend queries.
 Interface: The back-end would connect to the PostgreSQL database through the SQLAlchemy ORM library. The database is accessed over secure connections, with the credentials held in environment variables managed by the back-end service.
 
+#Infrastructure Architecture Design
+![](https://www.imghippo.com/i/USt8N1728922602.png)
+
 ## Environments Design
 
 The deployment of the IE Bank software will be done on multiple environments. Each environment is different in its purpose, and has various components that make it up.
