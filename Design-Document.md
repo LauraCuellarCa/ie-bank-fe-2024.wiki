@@ -1,3 +1,4 @@
+# Introduction
 The IE Bank software is being developed to provide an online banking solution that is efficient, secure, and scalable, serving its users by including account management, transaction history, and real-time access to personal financial data. The application will be web-based, having a user-friendly frontend with a robust backend to handle such sensitive financial operations.
 
 The project will entail the creation of a Vue.js frontend interface and a backend API using Flask, which will be hosted on Microsoft Azure to ensure that they can be scaled easily, securely, and with high availability. The backend interacts with a PostgreSQL database for the storage and management of user account data, including account balance, transaction history, and personal details.
