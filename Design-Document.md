@@ -85,8 +85,9 @@ This is the application logic using SQLAlchemy for handling transactions and int
 The PostgreSQL database houses persistent data about user accounts, including user account information, balance details, transaction history, and other related financial information. The scheme ensures that the data is durable and accessible for the backend queries.
 Interface: The back-end would connect to the PostgreSQL database through the SQLAlchemy ORM library. The database is accessed over secure connections, with the credentials held in environment variables managed by the back-end service.
 
-#Infrastructure Architecture Design
-![](https://www.imghippo.com/i/USt8N1728922602.png)
+## Infrastructure Architecture Design
+<img width="1160" alt="Screen Shot 2024-10-14 at 8 02 09 PM" src="https://github.com/user-attachments/assets/43362494-9d50-4032-9321-f6c5d6b4dc00">
+
 
 ## Environments Design
 
@@ -118,8 +119,6 @@ The deployment of the IE Bank software will be done on multiple environments. Ea
 
 ## Release Strategy
 
-Release Strategy
-
 **1. Local Development Release**
 * How it works: worked on local environments on different feature branches. Once the feature or fix is developed, code is committed and pushed to the GitHub repository.
 * Components Needed:
@@ -145,6 +144,182 @@ This is the environment where we can test the application by emulating real-worl
 > Azure App Services, not shared with Production for both front and back ends.
 > Azure PostgreSQL for a UAT-specific data store.
 > Manual approval steps in GitHub Actions that ensure code has been verified before it is released to UAT.
+
+# Functional Requirements
+
+1. Main Dashboard Navigation
+> The main dashboard must include links to all other sections of the web app for easy navigation.
+2. Open New Account
+> Users should be able to open the web application and click on the "Open New Account" button. Users must provide the following details: a) Full Name, b) Preferred Currency, c) Country of Residence.
+3. Fetch All Accounts
+> The frontend should fetch and display a list of all existing accounts. The list should include key account details, such as account number, status, and country.
+4. View Account Details by ID
+> Users should be able to retrieve specific account details using the unique account number.
+Supported Currencies Overview
+> Users should be able to check which currencies are supported for each account (e.g., Euro, USD) on the app.
+6. Account Balance Check
+> The system should allow users to view the current balance of any selected account.
+7. View Account Status
+> Users should be able to view the current status of any account (active/inactive) via the web interface.
+8. Update Account Name
+> Users must be able to update the name of an existing account in the system.
+9. Remove Account
+> Users must be able to delete any existing account by its unique ID from the system.
+10. Real-time Frontend Updates
+> The frontend should reflect any newly created accounts instantly and display real-time updates for account edits.
+11. Backend API Output
+> When a GET request is made to the API (e.g., through Postman), it should return a JSON object containing all accounts and their details.
+12. Database Storage and Retrieval
+> The database should store account information, and the stored details should be retrievable via API calls.
+13. Unit Testing for Backend
+> The backend functions should be independently tested using pytest to verify they work as expected.
+14. Backend Functional Testing
+> The backend API routes should undergo functional testing to ensure each route operates correctly using pytest.
+15. Pre-deployment Backend Testing
+> Before deployment, the backend should automatically undergo testing during the build process. If any tests fail, the deployment process should halt.
+16. Pre-deployment Frontend Testing
+> The frontend build process should automatically check for errors before deployment. If the build fails, deployment should be prevented.
+17. Automated Azure Resource Provisioning
+> The Azure infrastructure should be provisioned automatically using Infrastructure-as-Code (IaC) files stored in the infrastructure repository during the project deployment process.
+18. Continuous Deployment to Development Environment
+> The development environment should automatically be deployed whenever code is pushed to any branch.
+19. Automatic UAT Deployment
+> The UAT environment should be automatically deployed when a pull request is submitted for merging into the main branch.
+20. Main Branch Protection Rules
+> The main branch must have branch protection rules in place, requiring a pull request for any merge to take place.
+
+# Non-functional Requirements
+
+## Security 
+
+1. Encryption of Data at Rest and in Transit:
+All sensitive data will be encrypted while in transit with the use of HTTPS/TLS 1.2 and at rest with encryption such as AES 256-bit. This secures the confidentiality of user information.
+2. Role-based Access Control (RBAC):
+Roles will be employed that restrict access to Azure resources and the database. This will make sure that proper access for approved individuals is granted to perform certain activities; this should be more stringent in production.
+3. IP Whitelisting and Firewall Rules:
+Azure App Service and Azure PostgreSQL: It allows access only to trusted IP addresses through firewall rules, allowing access from within the allowed networks only.
+4. MFA for Administrative Access:
+MFA on all admin users accessing Azure and sensitive user actions in production should be enabled as an additional layer of security.
+5. Regular Security Audits and Vulnerability Scanning
+Perform recurring security audits and automated vulnerability scanning using tools like Azure Security Center to find threats early and take mitigation steps before deployment.
+
+## Availability and Reliability
+
+1. App Services' High Availability:
+The application should be available for at least 99.95% of the time, according to the SLA provided by Azure. This should be achieved through Azure App Service Availability Zones to ensure resiliency in events such as the failure of a data center. Maintenance windows should be performed during hours of low traffic, which usually comes during after-hours hours - say, 2:00 AM to 4:00 AM local time.
+2. PostgreSQL Database Replication:
+Workloads that require high data resiliency and availability should use the built-in geo-redundant replication in Azure PostgreSQL Flexible Server for disaster recovery purposes and meet its reliability objective of not failing for a very long time. 
+3. Planned Downtime and Maintenance:
+Planned maintenance should be carried out during preapproved low-traffic times, such as weekends or at late-night/early morning hours, with prior notification to users, ensuring the overall downtime does not exceed the SLA commitment for Azure services. 4. Fault Tolerance and 4. Automated Failover:
+It should automatically fail over to a secondary region on the occurrence of a critical failure. Minimizes downtime and hence ensures continuity, especially in production environments. 
+5. Load Balancing and Scalability: The system should implement the use of load balancing to distribute traffic across multiple instances of Azure App Service so that no instance gets overwhelmed with so much incoming traffic and, consequently, goes down. This way, spikes will not bring the system down, and services can be reliable.
+
+## Recoverability
+
+1. Automated Backups for Azure PostgreSQL:
+The backups of the Azure PostgreSQL Flexible Server should be automated at least on a day-to-day basis and retained for no less than 7 days to restore data from a point in time in case of failure.
+2. Geo-Redundant Backups:
+Azure App Service and PostgreSQL database backups need to be geo-redundant so that the system is able to restore data from another geographic location if there is some form of regional disaster.
+3. Disaster Recovery Plan with RTO/RPO:
+The system should define the Recovery Time Objective of less than 4 hours and Recovery Point Objective of less than 15 minutes to assure minimal data loss and rapid restoration after an outage.
+4. Failover Testing:
+Failover testing should be conducted on a periodic basis to ensure that in the event of a disaster, the system fails over to the backup environment with minimum loss of data and with minimum possible downtime.
+5. Service Restoration with Azure Availability Zones:
+Azure App Service shall use Availability Zones for quicker infrastructure failure recoveries by automatically routing the traffic to a healthy zone and ensuring that the system can be restored within the defined limits of SLA.
+
+## Business Continuity
+
+1. Resilience through Redundancy:
+The system shall leverage redundant infrastructure across Azure Availability Zones to ensure that in an instance of localized failure, core services continue uninterrupted and do not impact business operations.
+2. Incident Response Plan:
+There shall be a formal Incident Response Plan in place defining the processes for detection, response, and mitigation related to disasters. The plan should cover well-defined roles and responsibilities so that recovery can happen as quickly as possible with limited business impact.
+3. Continuous Monitoring and Alerts:
+The solution should grant continuous monitoring through Azure tools like Azure Monitor and Application Insights, among many others. It should also set up real-time alerts that would notify the business well in advance of impending issues before they cause disruption of service.
+4. Business Impact Analysis and Regular Drills:
+A BIA should be conducted to identify vital business processes, and recover them in order of priority. Regular business continuity exercises must be conducted, ensuring that the organization is indeed prepared to continue the most vital functions in case disasters strike.
+5. Data and Application Prioritization:
+Prioritize critical data and applications for recovery. Azure Site Recovery needs to make sure that key systems can be brought back online within predefined Recovery Time Objectives so that operations can continue uninterrupted.
+
+## Cost Management
+
+1. Right-size Azure App Service Sizing:
+Automatically scale up or down the Azure App Service plan to an appropriate SKU based on demands in traffic, using a lowcost SKU-such as Basic B1 for development environments-and scale to a higher tier only when necessary to keep costs minimal.
+2. Database Scaling Based on Usage:
+Azure PostgreSQL Flexible Server should be set to automatically scale with demand, maintain Burstable compute tiers during low-traffic periods for cost savings, and only shift when needed for production workloads to the General Purpose or higher tiers. 
+3. Monitoring and Control Resource Utilization:
+The system shall utilize Azure's Cost Management and Billing tool in tracking usage of resources continuously to set limits on spending to ensure budget variance is not exceeded. Thresholds should be set to alert administrators when such spends reach predetermined levels.
+4. Automated Resource Shutdown for Non-production Environments:
+Different types of non-production environments, such as development and UAT, will automatically shut down during nonworking hours-nights and weekends-to avoid unnecessary consumptions of resources by utilizing Azure Automation to achieve this.
+5. Leverage Reserved Instances for Production:
+Production should utilize Azure Reserved Instances for App Services and PostgreSQL to lock in usage over a long period of time, which should be at a lower cost than pay-as-you-go pricing to reduce operational costs.
+
+## System Maintenance and Support
+
+1. Real-time Monitoring by Azure Monitor:
+The system shall use Azure Monitor to monitor application performance and resource health in real time, thus allowing administrators to find problems - well in advance - and resolve them quickly without affecting end-users, reducing maintenance time.
+2. Application Insights for Diagnostics:
+Azure Application Insights integration shall provide the capability for deep insights into application errors, performance bottlenecks, and user behaviors. This will make fast diagnosis and resolution of issues at production against downtime and support effort.
+3. Centralized Log Management using Log Analytics:
+The system shall leverage Azure Log Analytics, which centralizes the logging across the frontend, backend, and database components of the system to track or troubleshoot errors at production using one dashboard.
+4. Automated Alerts and Notifications Automation of alerts in Azure Monitor and Application Insights should be enabled to flag critical system issues, such as resource usage and application failures, to the support team for immediate response. This will minimize manual monitoring time.
+5. Scheduled Maintenance Windows: 
+The system should, therefore, define regular maintenance windows when patching, updates, and scaling of resources are performed. Such windows will be scheduled during the off-peak hours to make the use of impact on users as minimal as possible, and the overall support effort.
+
+
+## Software Quality Assurance (SQA) Requirements: Test Plan
+
+Testing of the IE Bank Account Management System is done using an approach that allows for full coverage of functionalities, reliability, and performance. This approach will be able to identify and resolve problems quickly at different development phases by adopting several testing layers, which include unit-level testing, integration testing that tests the end-to-end functionality, and system integration testing that ensures the integrity of the system when its components interact with each other.
+
+**Major testing activities:**
+
+> Unit Testing: Pytest should be employed to test isolated components. Take, for instance, the Account model; it needs to be tested in isolation to ensure that it works as expected.
+> Functional Testing: This involves the automation of tests to verify if API endpoints return expected results. It ensures that basic create, read, update, and delete operations on accounts are working fine.
+> Integration Testing: This will actually test how the system components, particularly how APIs talk to the database, work together.
+> User Acceptance Testing: Real users will execute their tasks in a production-like environment to ensure the system behaves as expected and is friendly for its end users.
+
+**Complementary testing activities:**
+
+> Development and maintenance of automated test suites
+> Continuous integration testing, always triggered at every code push via GitHub Actions
+> Occasional manual testing to complement automated tests
+> Periodic Security and Performance testing
+Testing Tools:
+> pytest: for unit and functional testing
+> GitHub Actions: This is for continuous integration in running tests for each commit
+> Bruno: API testing and documentation
+
+**Tests to be Conducted**
+
+The tests the IE Bank Account Management System will run are under the following categories so that all critical system features are put under thorough evaluation:
+
+> * Unit Tests:
+> test_create_account: The test confirms proper instantiation of the Account model-that fields like name, currency, and country are well set up, an account number is generated, and sets the balance to zero with its default status as "Active."
+> * Functional Tests:
+> * Basic Endpoint Tests:
+> - Root ('/'): This checks for the right response at the root-the correct status code, say 200.
+> -'/skull': This tests if the endpoint returns the expected content and status code
+
+**Account Management Tests:**
+> GET /accounts: Checks that all accounts were returned with a status of 200.
+> POST /accounts: Verifies that creating a new account with valid data returns a status of 200 with correct account details.
+> GET /accounts/: Verifies getting an account by its ID gets the correct data and status 200
+> PUT /accounts/: Tests that updating account details works fine and changes remain in the system.
+> DELETE /accounts/: Tests that accounts can be deleted and are no longer accessible by API calls.
+
+**Error Handling Tests**
+> 404 errors: Test the return of a 404 error status for non-existing paths.
+> 500 errors: Tests returning a 500 error status for operations on a non-existing account or missing fields, like attempting to create an account with incomplete data.
+
+**Integration tests**
+
+> API and Database Interaction: Test the interaction of API and PostgreSQL database to ensure there is no hitch in pulling data and updates, hence ascertaining that the system is very ready for real life use scenarios with no integration challenge being experienced.
+ 
+**User Acceptance Testing (UAT):**
+> The system will be used in real-life interactions by users to test its usability and functionality. Users will be asked to perform tasks like creating new accounts, retrieving account information, and updating information to ensure that the system behaves as expected in a near-production environment. 
+> Any issue, discrepancy, or deviation from expectation shall be noted down for resolution before deployment.
+
+**Automated Testing:**
+> Continuous Integration: Automated test suites will be part of running a GitHub Actions CI pipeline. This ensures that the introduction of new code into the system is tested against the existing set of tests before being integrated into the main code base.
 
 
 
