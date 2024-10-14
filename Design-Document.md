@@ -40,3 +40,29 @@ The frontend assumes that the application will work across modern web browsers l
 
 * Availability of Required APIs:
 It is also assumed that all third-party APIs or internal APIs the application interacts with are always up. Changes or downtime to these APIs may break the functionality of the software.
+
+## Constraints
+
+* Platform and Infrastructure Standards:
+This is limited to the use of Microsoft Azure as the main cloud service provider. This includes but is not limited to Azure App Services and Azure PostgreSQL Database. A change in cloud service provider would again need refactoring of the infrastructure management and deployment strategy.
+
+* Development Frameworks and Languages:
+Accordingly, the front-end development is restricted to Vue.js, and the back-end development is to be supported on Flask. These frameworks have been chosen for flexibility and scalability, but they chain a developer from taking the leverage of other frameworks or languages without significant refactoring.
+
+* Security Requirements:
+Given that it handles sensitive financial information, the application should have a high level of security. Encryption of data in motion and at rest, strong mechanisms for user authentication, and observance of regulatory standards such as GDPR are needed. Any breach will negatively affect the success and trust of the project.
+
+* Compliance with Financial Regulations:
+The solution shall be compliant with the banking and financial regulations at the place of deployment-for example, GDPR for users in Europe, or PCI DSS while processing data related to payments. The needed compliance with regulatory requirements may put constraints on some design decisions, mainly those related to data storage and privacy of users' information.
+
+* Budget:
+Though Azure provides the cloud services quite cost-effectively, scalability not planned on has a chance of increasing costs. This restricts increasing the manpower for development or using premium tools and services.
+
+* Preferred Development Tools:
+The development should be done in an IDE, preferably Visual Studio Code, with version control on GitHub, and the CI/CD pipelines should be designed around GitHub Actions. Working with these tools would restrict the exploration of other lines of development and deployment pipelines.
+
+* Risk of Potential Issues:
+Examples are: Downtime of the Azure services, security vulnerabilities, and changes in regulation. Azure’s global redundancy helps mitigate regional outages, and automated security patches reduce the risk of vulnerabilities.
+
+* Policy and Regulation:
+The design needs to take into consideration data sovereignty laws. In this case, user data must be stored in defined geographic regions. This sometimes can put constraints on infrastructure hosting, and due care needs to be taken to ensure that such laws are complied with.
